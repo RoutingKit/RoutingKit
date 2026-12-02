@@ -95,9 +95,7 @@ int main(int argc, char*argv[]){
 
 		std::vector<uint32_t>travel_time = routing_graph.geo_distance;
 		for(unsigned a=0; a<arc_count; ++a){
-			travel_time[a] *= 18000;
-			travel_time[a] /= way_speed[routing_graph.way[a]];
-			travel_time[a] /= 5;
+			travel_time[a] = uint64_t{routing_graph.geo_distance[a]} * 18000 / way_speed[routing_graph.way[a]] / 5;
 		}
 
 		{
